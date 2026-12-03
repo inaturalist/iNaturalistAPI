@@ -21,5 +21,25 @@ module.exports = Joi.object( ).keys( {
   radius: Joi.number( ).valid( null ),
   distance: Joi.number( ).valid( null ),
   uuid: Joi.string( ).guid( { version: "uuidv4" } ).valid( null ),
+  cover_image: Joi.object( ).keys( {
+    original_url: Joi.string( ),
+    large_url: Joi.string( ),
+    medium_url: Joi.string( ),
+    small_url: Joi.string( ),
+    width: Joi.number( ).integer( ).valid( null ),
+    height: Joi.number( ).integer( ).valid( null ),
+    caption: Joi.string( ).valid( null ),
+    attribution: Joi.string( ).valid( null ),
+    alt: Joi.string( ).valid( null )
+  } ).unknown( false ).valid( null ),
+  tags: Joi.array( ).items( Joi.string( ) ),
+  category: Joi.object( ).keys( {
+    id: Joi.number( ).integer( ).required( ),
+    slug: Joi.string( ),
+    label: Joi.string( )
+  } ).unknown( false ).valid( null ),
+  link: Joi.string( ),
+  locale: Joi.string( ).valid( null ),
+  mobile_featured_at: Joi.date( ).valid( null ),
   user
 } ).unknown( false );
