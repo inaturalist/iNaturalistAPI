@@ -11,6 +11,68 @@ describe( "posts", ( ) => {
     { algorithm: "HS512" }
   );
 
+  const blogFields = {
+    cover_image: {
+      original_url: "https://static.inaturalist.org/post_images/1/original.jpg",
+      large_url: "https://static.inaturalist.org/post_images/1/large.jpg",
+      medium_url: "https://static.inaturalist.org/post_images/1/medium.jpg",
+      small_url: "https://static.inaturalist.org/post_images/1/small.jpg",
+      width: 2048,
+      height: 1365,
+      caption: "A caption",
+      attribution: "(c) Someone",
+      alt: "Alt text"
+    },
+    tags: ["news", "birds"],
+    category: { id: 3, slug: "news", label: "News" },
+    link: "https://www.inaturalist.org/posts/1-some-title",
+    locale: "en",
+    mobile_featured_at: "2026-12-01T10:00:00.000-08:00"
+  };
+
+  // railsPath is the Rails route the endpoint proxies to, and railsBody turns
+  // a post into the body Rails returns from it
+  const itReturnsBlogFields = ( path, railsPath, railsBody ) => {
+    const get = ( app, post ) => {
+      nock( "http://localhost:3000" )
+        .get( railsPath )
+        .query( true )
+        .reply( 200, railsBody( post ) );
+      return request( app ).get( `${path}?fields=all` ).set( "Authorization", token );
+    };
+
+    it( "returns the blog fields", function ( done ) {
+      get( this.app, { id: 1, ...blogFields } )
+        .expect( res => {
+          expect( res.body.results[0] ).to.deep.include( blogFields );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "accepts null blog fields", function ( done ) {
+      const nullFields = {
+        cover_image: null,
+        tags: [],
+        category: null,
+        locale: null,
+        mobile_featured_at: null
+      };
+      get( this.app, { id: 1, ...nullFields } )
+        .expect( res => {
+          expect( res.body.results[0] ).to.deep.include( nullFields );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "returns no blog fields when Rails sends none", function ( done ) {
+      get( this.app, { id: 1 } )
+        .expect( res => {
+          expect( res.body.results[0] ).to.not.have.any.keys( Object.keys( blogFields ) );
+        } )
+        .expect( 200, done );
+    } );
+  };
+
   describe( "for_user", ( ) => {
     it( "uses the returned X-Total-Entries header for total_results", function ( done ) {
       nock( "http://localhost:3000" )
@@ -31,9 +93,13 @@ describe( "posts", ( ) => {
         .expect( "Content-Type", /json/ )
         .expect( 200, done );
     } );
+
+    itReturnsBlogFields( "/v2/posts/for_user", "/posts/for_user", post => [post] );
   } );
 
   describe( "show", ( ) => {
+    itReturnsBlogFields( "/v2/posts/1", "/posts/1", post => post );
+
     it( "returns a post in a results object", function ( done ) {
       nock( "http://localhost:3000" )
         .get( "/posts/1?fields=all" )
