@@ -30,8 +30,6 @@ describe( "posts", ( ) => {
     mobile_featured_at: "2026-12-01T10:00:00.000-08:00"
   };
 
-  // railsPath is the Rails route the endpoint proxies to, and railsBody turns
-  // a post into the body Rails returns from it
   const itReturnsBlogFields = ( path, railsPath, railsBody ) => {
     const get = ( app, post ) => {
       nock( "http://localhost:3000" )
