@@ -64,6 +64,15 @@ describe( "posts", ( ) => {
         .expect( 200, done );
     } );
 
+    it( "accepts an empty cover_image caption and attribution", function ( done ) {
+      const coverImage = { ...blogFields.cover_image, caption: "", attribution: "" };
+      get( this.app, { id: 1, cover_image: coverImage } )
+        .expect( res => {
+          expect( res.body.results[0].cover_image ).to.deep.eq( coverImage );
+        } )
+        .expect( 200, done );
+    } );
+
     it( "returns no blog fields when Rails sends none", function ( done ) {
       get( this.app, { id: 1 } )
         .expect( res => {
