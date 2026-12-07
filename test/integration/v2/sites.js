@@ -47,7 +47,7 @@ describe( "Sites", ( ) => {
         attribution: "(c) Someone",
         alt: "Alt text"
       },
-      tags: ["news", "birds"],
+      tag_list: ["news", "birds"],
       category: { id: 3, slug: "news", label: "News" },
       link: "https://www.inaturalist.org/posts/1-some-title",
       locale: "en",
