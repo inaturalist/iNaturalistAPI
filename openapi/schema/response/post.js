@@ -32,7 +32,7 @@ module.exports = Joi.object( ).keys( {
     attribution: Joi.string( ).valid( null ),
     alt: Joi.string( ).valid( null )
   } ).unknown( false ).valid( null ),
-  tags: Joi.array( ).items( Joi.string( ) ),
+  tag_list: Joi.array( ).items( Joi.string( ) ),
   category: Joi.object( ).keys( {
     id: Joi.number( ).integer( ).required( ),
     slug: Joi.string( ),

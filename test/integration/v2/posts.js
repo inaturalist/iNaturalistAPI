@@ -23,7 +23,7 @@ describe( "posts", ( ) => {
       attribution: "(c) Someone",
       alt: "Alt text"
     },
-    tags: ["news", "birds"],
+    tag_list: ["news", "birds"],
     category: { id: 3, slug: "news", label: "News" },
     link: "https://www.inaturalist.org/posts/1-some-title",
     locale: "en",
@@ -50,7 +50,7 @@ describe( "posts", ( ) => {
     it( "accepts null blog fields", function ( done ) {
       const nullFields = {
         cover_image: null,
-        tags: [],
+        tag_list: [],
         category: null,
         locale: null,
         mobile_featured_at: null
