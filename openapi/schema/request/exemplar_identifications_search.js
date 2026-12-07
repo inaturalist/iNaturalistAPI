@@ -11,6 +11,10 @@ module.exports = Joi.object( ).keys( {
   upvoted: Joi.boolean( ),
   downvoted: Joi.boolean( ),
   nominated: Joi.boolean( ),
+  min_relevance: Joi.number( ).min( 0 ).max( 1 )
+    .description( "Only exemplars with at least this relevance, from 0 to 1" ),
+  max_body_character_length: Joi.number( ).integer( ).min( 0 )
+    .description( "Only exemplars whose body has at most this many characters" ),
   include_category_counts: Joi.boolean( ),
   include_category_controlled_terms: Joi.boolean( ),
   locale: Joi.string( ),
@@ -26,8 +30,9 @@ module.exports = Joi.object( ).keys( {
     "id",
     "created_at",
     "votes",
-    "word_count"
-  ).default( "id" ),
+    "word_count",
+    "relevance"
+  ).default( "votes" ),
   fields: Joi.any( )
     .description( "Attribute fields to return in the response" )
 } ).unknown( false );

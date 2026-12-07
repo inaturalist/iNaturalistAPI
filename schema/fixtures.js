@@ -230,6 +230,63 @@
               }]
             }
           }
+        },
+        {
+          "id": 7,
+          "cached_votes_total": 0,
+          "active": true,
+          "relevance": 0.5,
+          "identification": {
+            "id": 2026120701,
+            "body": "taxon 8 average",
+            "body_search": "taxon 8 average",
+            "body_character_length": 40,
+            "taxon": {
+              "id": 8,
+              "ancestor_ids": [1001, 1, 2, 8]
+            },
+            "observation": {
+              "id": 1
+            }
+          }
+        },
+        {
+          "id": 8,
+          "cached_votes_total": 0,
+          "active": true,
+          "relevance": 0.9,
+          "identification": {
+            "id": 2026120702,
+            "body": "taxon 8 relevant",
+            "body_search": "taxon 8 relevant",
+            "body_character_length": 120,
+            "taxon": {
+              "id": 8,
+              "ancestor_ids": [1001, 1, 2, 8]
+            },
+            "observation": {
+              "id": 1
+            }
+          }
+        },
+        {
+          "id": 9,
+          "cached_votes_total": 0,
+          "active": true,
+          "relevance": 0.1,
+          "identification": {
+            "id": 2026120703,
+            "body": "taxon 8 weak",
+            "body_search": "taxon 8 weak",
+            "body_character_length": 20,
+            "taxon": {
+              "id": 8,
+              "ancestor_ids": [1001, 1, 2, 8]
+            },
+            "observation": {
+              "id": 1
+            }
+          }
         }
       ]
     },
