@@ -90,24 +90,12 @@ describe( "Sites", ( ) => {
         .expect( 200, done );
     } );
 
-    it( "passes newer_than and older_than to Rails", function ( done ) {
-      nock( "http://localhost:3000" )
-        .get( "/posts" )
-        .query( { ...railsQuery, newer_than: "5", older_than: "9" } )
-        .reply( 200, [{ id: 7 }] );
-      request( this.app ).get( "/v2/sites/1/posts?newer_than=5&older_than=9" )
-        .expect( res => {
-          expect( res.body.results[0].id ).to.eq( 7 );
-        } )
-        .expect( 200, done );
-    } );
-
     it( "does not pass other params to Rails", function ( done ) {
       nock( "http://localhost:3000" )
         .get( "/posts" )
         .query( railsQuery )
         .reply( 200, [{ id: 1 }] );
-      request( this.app ).get( "/v2/sites/1/posts?login=userlogin&project_id=1&fields=all" )
+      request( this.app ).get( "/v2/sites/1/posts?login=userlogin&project_id=1&newer_than=5&older_than=9&fields=all" )
         .expect( 200, done );
     } );
 
@@ -165,11 +153,6 @@ describe( "Sites", ( ) => {
 
     it( "returns 422 for an id that is not an integer", function ( done ) {
       request( this.app ).get( "/v2/sites/abc/posts" )
-        .expect( 422, done );
-    } );
-
-    it( "returns 422 for a newer_than that is not an integer", function ( done ) {
-      request( this.app ).get( "/v2/sites/1/posts?newer_than=abc" )
         .expect( 422, done );
     } );
 
