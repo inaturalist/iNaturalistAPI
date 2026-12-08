@@ -48,7 +48,7 @@ describe( "Sites", ( ) => {
         alt: "Alt text"
       },
       tag_list: ["news", "birds"],
-      category: { id: 3, slug: "news", label: "News" },
+      blog_category: { id: 3, slug: "news", label: "News" },
       link: "https://www.inaturalist.org/posts/1-some-title",
       locale: "en",
       mobile_featured_at: "2026-12-01T10:00:00.000-08:00"

@@ -24,7 +24,7 @@ describe( "posts", ( ) => {
       alt: "Alt text"
     },
     tag_list: ["news", "birds"],
-    category: { id: 3, slug: "news", label: "News" },
+    blog_category: { id: 3, slug: "news", label: "News" },
     link: "https://www.inaturalist.org/posts/1-some-title",
     locale: "en",
     mobile_featured_at: "2026-12-01T10:00:00.000-08:00"
@@ -47,17 +47,26 @@ describe( "posts", ( ) => {
         .expect( 200, done );
     } );
 
-    it( "accepts null blog fields", function ( done ) {
+    it( "accepts null blog fields and a missing blog_category", function ( done ) {
+      // Rails omits blog_category when a post has no category
       const nullFields = {
         cover_image: null,
         tag_list: [],
-        category: null,
         locale: null,
         mobile_featured_at: null
       };
       get( this.app, { id: 1, ...nullFields } )
         .expect( res => {
           expect( res.body.results[0] ).to.deep.include( nullFields );
+          expect( res.body.results[0] ).to.not.have.property( "blog_category" );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "accepts a null blog_category", function ( done ) {
+      get( this.app, { id: 1, blog_category: null } )
+        .expect( res => {
+          expect( res.body.results[0].blog_category ).to.be.null;
         } )
         .expect( 200, done );
     } );
