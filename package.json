@@ -60,7 +60,7 @@
     "scramjet": "^4.37.0",
     "shape2geohash": "1.2.6",
     "swagger-ui-express": "^5.0.1",
-    "tar": "^7.4.0",
+    "tar": "^8.0.2",
     "yamljs": "^0.3.0",
     "yargs": "^17.7.2"
   },
