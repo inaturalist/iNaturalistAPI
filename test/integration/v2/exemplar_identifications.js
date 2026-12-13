@@ -95,6 +95,56 @@ describe( "ExemplarIdentifications", ( ) => {
         .expect( 200, done );
     } );
 
+    it( "can order by relevance", function ( done ) {
+      request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=8&order_by=relevance&fields=all" )
+        .set( "Content-Type", "application/json" )
+        .expect( "Content-Type", /json/ )
+        .expect( res => {
+          expect( res.body.results.map( r => r.identification.body ) ).to.deep.eq( [
+            "taxon 8 relevant",
+            "taxon 8 average",
+            "taxon 8 weak"
+          ] );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "can order by id", function ( done ) {
+      request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=8&order_by=id&order=asc&fields=all" )
+        .set( "Content-Type", "application/json" )
+        .expect( "Content-Type", /json/ )
+        .expect( res => {
+          expect( res.body.results.map( r => r.id ) ).to.deep.eq( [7, 8, 9] );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "can filter by min_relevance", function ( done ) {
+      request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=8&min_relevance=0.5&order_by=relevance&fields=all" )
+        .set( "Content-Type", "application/json" )
+        .expect( "Content-Type", /json/ )
+        .expect( res => {
+          expect( res.body.results.map( r => r.identification.body ) ).to.deep.eq( [
+            "taxon 8 relevant",
+            "taxon 8 average"
+          ] );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "can filter by max_body_character_length", function ( done ) {
+      request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=8&max_body_character_length=40&order_by=relevance&fields=all" )
+        .set( "Content-Type", "application/json" )
+        .expect( "Content-Type", /json/ )
+        .expect( res => {
+          expect( res.body.results.map( r => r.identification.body ) ).to.deep.eq( [
+            "taxon 8 average",
+            "taxon 8 weak"
+          ] );
+        } )
+        .expect( 200, done );
+    } );
+
     describe( "q", ( ) => {
       it( "can filter by query", function ( done ) {
         request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=7&q=unnominated&fields=all" )

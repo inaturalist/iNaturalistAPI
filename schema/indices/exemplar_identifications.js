@@ -155,6 +155,9 @@
     "nominated_at": {
       "type": "date"
     },
+    "relevance": {
+      "type": "float"
+    },
     "nominated_by_user_id": {
       "type": "integer",
       "fields": {
