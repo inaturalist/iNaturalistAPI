@@ -158,6 +158,9 @@
     "relevance": {
       "type": "float"
     },
+    "non_english": {
+      "type": "boolean"
+    },
     "nominated_by_user_id": {
       "type": "integer",
       "fields": {
