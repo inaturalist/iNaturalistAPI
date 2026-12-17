@@ -236,6 +236,7 @@
           "cached_votes_total": 0,
           "active": true,
           "relevance": 0.5,
+          "non_english": true,
           "identification": {
             "id": 2026120701,
             "body": "taxon 8 average",
@@ -255,6 +256,7 @@
           "cached_votes_total": 0,
           "active": true,
           "relevance": 0.9,
+          "non_english": false,
           "identification": {
             "id": 2026120702,
             "body": "taxon 8 relevant",
