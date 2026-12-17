@@ -145,6 +145,25 @@ describe( "ExemplarIdentifications", ( ) => {
         .expect( 200, done );
     } );
 
+    it( "can return at most one exemplar per user", function ( done ) {
+      request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=8&unique_by=user&order_by=relevance&fields=all" )
+        .set( "Content-Type", "application/json" )
+        .expect( "Content-Type", /json/ )
+        .expect( res => {
+          expect( res.body.results.map( r => r.identification.body ) ).to.deep.eq( [
+            "taxon 8 relevant",
+            "taxon 8 weak"
+          ] );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "rejects unsupported unique_by values", function ( done ) {
+      request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=8&unique_by=observation" )
+        .set( "Content-Type", "application/json" )
+        .expect( 422, done );
+    } );
+
     describe( "q", ( ) => {
       it( "can filter by query", function ( done ) {
         request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=7&q=unnominated&fields=all" )

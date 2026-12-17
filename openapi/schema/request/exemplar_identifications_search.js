@@ -15,6 +15,8 @@ module.exports = Joi.object( ).keys( {
     .description( "Only exemplars with at least this relevance, from 0 to 1" ),
   max_body_character_length: Joi.number( ).integer( ).min( 0 )
     .description( "Only exemplars whose body has at most this many characters" ),
+  unique_by: Joi.string( ).valid( "user" )
+    .description( "Return at most one exemplar per value of this field, the first in sort order" ),
   include_category_counts: Joi.boolean( ),
   include_category_controlled_terms: Joi.boolean( ),
   locale: Joi.string( ),
