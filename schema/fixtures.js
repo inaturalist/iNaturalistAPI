@@ -239,6 +239,9 @@
           "non_english": true,
           "identification": {
             "id": 2026120701,
+            "user": {
+              "id": 123
+            },
             "body": "taxon 8 average",
             "body_search": "taxon 8 average",
             "body_character_length": 40,
@@ -259,6 +262,9 @@
           "non_english": false,
           "identification": {
             "id": 2026120702,
+            "user": {
+              "id": 123
+            },
             "body": "taxon 8 relevant",
             "body_search": "taxon 8 relevant",
             "body_character_length": 120,
@@ -278,6 +284,9 @@
           "relevance": 0.1,
           "identification": {
             "id": 2026120703,
+            "user": {
+              "id": 124
+            },
             "body": "taxon 8 weak",
             "body_search": "taxon 8 weak",
             "body_character_length": 20,
