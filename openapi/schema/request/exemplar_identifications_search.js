@@ -11,6 +11,8 @@ module.exports = Joi.object( ).keys( {
   upvoted: Joi.boolean( ),
   downvoted: Joi.boolean( ),
   nominated: Joi.boolean( ),
+  non_english: Joi.boolean( )
+    .description( "Exemplars whose body is mostly in another language than English, or not" ),
   min_relevance: Joi.number( ).min( 0 ).max( 1 )
     .description( "Only exemplars with at least this relevance, from 0 to 1" ),
   max_body_character_length: Joi.number( ).integer( ).min( 0 )

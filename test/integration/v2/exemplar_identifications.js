@@ -165,6 +165,31 @@ describe( "ExemplarIdentifications", ( ) => {
         .expect( 422, done );
     } );
 
+    it( "can exclude non-English exemplars", function ( done ) {
+      request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=8&non_english=false&order_by=relevance&fields=all" )
+        .set( "Content-Type", "application/json" )
+        .expect( "Content-Type", /json/ )
+        .expect( res => {
+          expect( res.body.results.map( r => r.identification.body ) ).to.deep.eq( [
+            "taxon 8 relevant",
+            "taxon 8 weak"
+          ] );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "can filter by non_english", function ( done ) {
+      request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=8&non_english=true&fields=all" )
+        .set( "Content-Type", "application/json" )
+        .expect( "Content-Type", /json/ )
+        .expect( res => {
+          expect( res.body.results.map( r => r.identification.body ) ).to.deep.eq( [
+            "taxon 8 average"
+          ] );
+        } )
+        .expect( 200, done );
+    } );
+
     describe( "q", ( ) => {
       it( "can filter by query", function ( done ) {
         request( this.app ).get( "/v2/exemplar_identifications?direct_taxon_id=7&q=unnominated&fields=all" )
