@@ -150,6 +150,7 @@ describe( "ExemplarIdentifications", ( ) => {
         .set( "Content-Type", "application/json" )
         .expect( "Content-Type", /json/ )
         .expect( res => {
+          expect( res.body.total_results ).to.eq( 2 );
           expect( res.body.results.map( r => r.identification.body ) ).to.deep.eq( [
             "taxon 8 relevant",
             "taxon 8 weak"
