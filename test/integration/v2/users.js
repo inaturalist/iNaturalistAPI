@@ -5,6 +5,7 @@ const nock = require( "nock" );
 const request = require( "supertest" );
 const { expect } = require( "chai" );
 const config = require( "../../../config" );
+const testHelper = require( "../../../lib/test_helper" );
 
 const fixtures = JSON.parse( fs.readFileSync( "schema/fixtures.js" ) );
 
@@ -709,6 +710,39 @@ describe( "Users", ( ) => {
           expect( res.body.results[0].first_observed_on ).to.eq( "2026-07-01" );
         } )
         .expect( "Content-Type", /json/ )
+        .expect( 200, done );
+    } );
+  } );
+
+  describe( "content-hidden accounts", ( ) => {
+    const hiddenUserID = 2026122801;
+    const ordinaryToken = jwt.sign(
+      { user_id: 2026122804 }, config.jwtSecret || "secret", { algorithm: "HS512" }
+    );
+    const curatorToken = jwt.sign(
+      { user_id: 2026122803 }, config.jwtSecret || "secret", { algorithm: "HS512" }
+    );
+
+    before( ( ) => testHelper.setContentHidden( hiddenUserID, true ) );
+    after( ( ) => testHelper.setContentHidden( hiddenUserID, false ) );
+
+    it( "returns 404 for the account's profile to signed-out viewers", function ( done ) {
+      request( this.app ).get( `/v2/users/${hiddenUserID}?fields=all` )
+        .expect( 404, done );
+    } );
+
+    it( "returns 404 for the account's profile to ordinary viewers", function ( done ) {
+      request( this.app ).get( `/v2/users/${hiddenUserID}?fields=all` )
+        .set( "Authorization", ordinaryToken )
+        .expect( 404, done );
+    } );
+
+    it( "returns the account's profile to curators", function ( done ) {
+      request( this.app ).get( `/v2/users/${hiddenUserID}?fields=all` )
+        .set( "Authorization", curatorToken )
+        .expect( res => {
+          expect( res.body.results[0].id ).to.eq( hiddenUserID );
+        } )
         .expect( 200, done );
     } );
   } );

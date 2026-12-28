@@ -1,8 +1,29 @@
 const { expect } = require( "chai" );
 const User = require( "../../lib/models/user" );
+const testHelper = require( "../../lib/test_helper" );
 const config = require( "../../config" );
 
 describe( "User", ( ) => {
+  describe( "contentHiddenUserIDs", ( ) => {
+    const hiddenUserID = 2026122801;
+    const hiddenLongAgoUserID = 2026122802;
+
+    after( ( ) => testHelper.setContentHidden( hiddenUserID, false ) );
+
+    // also shows that the list is not cached between calls in the test environment
+    it( "returns accounts while they are marked content-hidden", async ( ) => {
+      expect( await User.contentHiddenUserIDs( ) ).not.to.include( hiddenUserID );
+      await testHelper.setContentHidden( hiddenUserID, true );
+      expect( await User.contentHiddenUserIDs( ) ).to.eql( [hiddenUserID] );
+      await testHelper.setContentHidden( hiddenUserID, false );
+      expect( await User.contentHiddenUserIDs( ) ).not.to.include( hiddenUserID );
+    } );
+
+    it( "leaves out accounts marked longer ago than the lookback", async ( ) => {
+      expect( await User.contentHiddenUserIDs( ) ).not.to.include( hiddenLongAgoUserID );
+    } );
+  } );
+
   describe( "findByLogin", ( ) => {
     it( "returns a user given an login", async ( ) => {
       const u = await User.findByLogin( "a-user" );

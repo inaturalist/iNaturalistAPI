@@ -700,6 +700,196 @@
               "rank_level": 10
             }
           }
+        },
+        {
+          "id": 2026122801,
+          "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8c01",
+          "user": {
+            "id": 2026122801
+          },
+          "body": "identification by content-hidden user",
+          "category": "improving",
+          "current": true,
+          "current_taxon": true,
+          "hidden": false,
+          "taxon": {
+            "id": 5,
+            "iconic_taxon_id": 1,
+            "ancestor_ids": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "min_species_taxon_id": 5,
+            "min_species_ancestry": "1,2,3,4,5",
+            "rank_level": 10,
+            "is_active": true,
+            "rank": "species",
+            "min_species_ancestors": [
+              {
+                "id": 1
+              },
+              {
+                "id": 2
+              },
+              {
+                "id": 3
+              },
+              {
+                "id": 4
+              },
+              {
+                "id": 5
+              }
+            ]
+          },
+          "observation": {
+            "id": 2026122802,
+            "user_id": 2026122804,
+            "taxon": {
+              "id": 5,
+              "iconic_taxon_id": 1,
+              "ancestor_ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "min_species_taxon_id": 5,
+              "min_species_ancestry": "1,2,3,4,5",
+              "rank_level": 10
+            }
+          }
+        },
+        {
+          "id": 2026122802,
+          "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8c02",
+          "user": {
+            "id": 2026122804
+          },
+          "body": "identification by ordinary user",
+          "category": "improving",
+          "current": true,
+          "current_taxon": true,
+          "hidden": false,
+          "own_observation": true,
+          "taxon": {
+            "id": 5,
+            "iconic_taxon_id": 1,
+            "ancestor_ids": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "min_species_taxon_id": 5,
+            "min_species_ancestry": "1,2,3,4,5",
+            "rank_level": 10,
+            "is_active": true,
+            "rank": "species",
+            "min_species_ancestors": [
+              {
+                "id": 1
+              },
+              {
+                "id": 2
+              },
+              {
+                "id": 3
+              },
+              {
+                "id": 4
+              },
+              {
+                "id": 5
+              }
+            ]
+          },
+          "observation": {
+            "id": 2026122802,
+            "user_id": 2026122804,
+            "taxon": {
+              "id": 5,
+              "iconic_taxon_id": 1,
+              "ancestor_ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "min_species_taxon_id": 5,
+              "min_species_ancestry": "1,2,3,4,5",
+              "rank_level": 10
+            }
+          }
+        },
+        {
+          "id": 2026122803,
+          "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8c03",
+          "user": {
+            "id": 2026122803
+          },
+          "body": "identification by curator user on the content-hidden user's observation",
+          "category": "improving",
+          "current": true,
+          "current_taxon": true,
+          "hidden": false,
+          "taxon": {
+            "id": 5,
+            "iconic_taxon_id": 1,
+            "ancestor_ids": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "min_species_taxon_id": 5,
+            "min_species_ancestry": "1,2,3,4,5",
+            "rank_level": 10,
+            "is_active": true,
+            "rank": "species",
+            "min_species_ancestors": [
+              {
+                "id": 1
+              },
+              {
+                "id": 2
+              },
+              {
+                "id": 3
+              },
+              {
+                "id": 4
+              },
+              {
+                "id": 5
+              }
+            ]
+          },
+          "observation": {
+            "id": 2026122801,
+            "user_id": 2026122801,
+            "taxon": {
+              "id": 5,
+              "iconic_taxon_id": 1,
+              "ancestor_ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "min_species_taxon_id": 5,
+              "min_species_ancestry": "1,2,3,4,5",
+              "rank_level": 10
+            }
+          }
         }
       ]
     },
@@ -1544,6 +1734,74 @@
           "observed_on_details": {
             "date": "2018-06-01"
           }
+        },
+        {
+          "id": 2026122801,
+          "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8a01",
+          "description": "Observation by content-hidden user 2026122801",
+          "user": {
+            "id": 2026122801
+          },
+          "created_at": "2016-02-01T00:00:00",
+          "taxon": {
+            "id": 5,
+            "iconic_taxon_id": 1,
+            "ancestor_ids": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "min_species_taxon_id": 5,
+            "min_species_ancestry": "1,2,3,4,5",
+            "rank_level": 10
+          }
+        },
+        {
+          "id": 2026122802,
+          "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8a02",
+          "description": "Observation with a comment and an identification by content-hidden user 2026122801",
+          "user": {
+            "id": 2026122804
+          },
+          "created_at": "2016-02-01T00:00:00",
+          "taxon": {
+            "id": 5,
+            "iconic_taxon_id": 1,
+            "ancestor_ids": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "min_species_taxon_id": 5,
+            "min_species_ancestry": "1,2,3,4,5",
+            "rank_level": 10
+          },
+          "comments": [
+            {
+              "id": 2026122801,
+              "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8b01",
+              "user": {
+                "id": 2026122801
+              },
+              "body": "comment by content-hidden user",
+              "created_at": "2016-02-02T00:00:00",
+              "hidden": false
+            },
+            {
+              "id": 2026122802,
+              "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8b02",
+              "user": {
+                "id": 2026122803
+              },
+              "body": "comment by curator user",
+              "created_at": "2016-02-03T00:00:00",
+              "hidden": false
+            }
+          ]
         }
       ]
     },
@@ -2362,6 +2620,35 @@
           "login": "user2026112301",
           "name": "User2026112301",
           "suspended": false
+        },
+        {
+          "id": 2026122801,
+          "login": "content-hidden-user",
+          "name": "Content Hidden User",
+          "spam": true,
+          "suspended": true
+        },
+        {
+          "id": 2026122802,
+          "login": "content-hidden-long-ago",
+          "name": "Content Hidden Long Ago",
+          "spam": true,
+          "suspended": true
+        },
+        {
+          "id": 2026122803,
+          "login": "curator-user",
+          "name": "Curator User",
+          "roles": [
+            "curator"
+          ],
+          "suspended": false
+        },
+        {
+          "id": 2026122804,
+          "login": "ordinary-user",
+          "name": "Ordinary User",
+          "suspended": false
         }
       ]
     },
@@ -2387,6 +2674,48 @@
           "notifier_id": 2,
           "notification": "activity",
           "resource_owner_id": 5,
+          "viewed_subscriber_ids": []
+        },
+        {
+          "id": 2026122801,
+          "subscriber_ids": [
+            2026122804,
+            2026122803
+          ],
+          "resource_id": 2026122802,
+          "resource_type": "Observation",
+          "notifier_type": "Comment",
+          "notifier_id": 2026122801,
+          "notification": "activity",
+          "resource_owner_id": 2026122804,
+          "viewed_subscriber_ids": []
+        },
+        {
+          "id": 2026122802,
+          "subscriber_ids": [
+            2026122804,
+            2026122803
+          ],
+          "resource_id": 2026122802,
+          "resource_type": "Observation",
+          "notifier_type": "Identification",
+          "notifier_id": 2026122801,
+          "notification": "activity",
+          "resource_owner_id": 2026122804,
+          "viewed_subscriber_ids": []
+        },
+        {
+          "id": 2026122803,
+          "subscriber_ids": [
+            2026122804,
+            2026122803
+          ],
+          "resource_id": 2026122802,
+          "resource_type": "Observation",
+          "notifier_type": "Comment",
+          "notifier_id": 2026122802,
+          "notification": "activity",
+          "resource_owner_id": 2026122804,
           "viewed_subscriber_ids": []
         }
       ]
@@ -2555,6 +2884,26 @@
         "body": "I've information animal, mineral, and vegetable'",
         "created_at": "2016-01-01 00:00:00",
         "updated_at": "2016-01-01 00:00:00"
+      },
+      {
+        "id": 2026122801,
+        "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8b01",
+        "parent_type": "Observation",
+        "parent_id": 2026122802,
+        "user_id": 2026122801,
+        "body": "comment by content-hidden user",
+        "created_at": "2016-02-02 00:00:00",
+        "updated_at": "2016-02-02 00:00:00"
+      },
+      {
+        "id": 2026122802,
+        "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8b02",
+        "parent_type": "Observation",
+        "parent_id": 2026122802,
+        "user_id": 2026122803,
+        "body": "comment by curator user",
+        "created_at": "2016-02-03 00:00:00",
+        "updated_at": "2016-02-03 00:00:00"
       }
     ],
     "conservation_statuses": [
@@ -2759,6 +3108,36 @@
         "category": "leading",
         "user_id": 2023092501,
         "observation_id": 2023092501
+      },
+      {
+        "id": 2026122801,
+        "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8c01",
+        "observation_id": 2026122802,
+        "taxon_id": 5,
+        "user_id": 2026122801,
+        "body": "identification by content-hidden user",
+        "category": "improving",
+        "current": true
+      },
+      {
+        "id": 2026122802,
+        "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8c02",
+        "observation_id": 2026122802,
+        "taxon_id": 5,
+        "user_id": 2026122804,
+        "body": "identification by ordinary user",
+        "category": "improving",
+        "current": true
+      },
+      {
+        "id": 2026122803,
+        "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8c03",
+        "observation_id": 2026122801,
+        "taxon_id": 5,
+        "user_id": 2026122803,
+        "body": "identification by curator user on the content-hidden user's observation",
+        "category": "improving",
+        "current": true
       }
     ],
     "lists": [
@@ -3138,6 +3517,16 @@
       {
         "id": 2026071301,
         "uuid": "3f2ab1de-9f24-46a1-a1ce-9429a4bb43a1"
+      },
+      {
+        "id": 2026122801,
+        "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8a01",
+        "user_id": 2026122801
+      },
+      {
+        "id": 2026122802,
+        "uuid": "5f1c7e0a-3b1d-4c56-9a51-2f0f4c0d8a02",
+        "user_id": 2026122804
       }
     ],
     "observation_photos": [
@@ -3780,12 +4169,20 @@
       {
         "id": 1,
         "name": "admin"
+      },
+      {
+        "id": 2,
+        "name": "curator"
       }
     ],
     "roles_users": [
       {
         "user_id": 1,
         "role_id": 1
+      },
+      {
+        "user_id": 2026122803,
+        "role_id": 2
       }
     ],
     "rules": [
@@ -4341,6 +4738,39 @@
         "login": "user2026112301",
         "name": "User2026112301",
         "created_at": "2026-11-23 00:00:00"
+      },
+      {
+        "id": 2026122801,
+        "login": "content-hidden-user",
+        "name": "Content Hidden User",
+        "description": "profile text of a content-hidden user",
+        "last_active": "2026-12-27",
+        "spammer": true,
+        "suspended_at": "2026-12-28 00:00:00",
+        "created_at": "2026-12-28 00:00:00",
+        "updated_at": "2026-12-28 00:00:00"
+      },
+      {
+        "id": 2026122802,
+        "login": "content-hidden-long-ago",
+        "name": "Content Hidden Long Ago",
+        "spammer": true,
+        "suspended_at": "2020-01-01 00:00:00",
+        "content_hidden_at": "2020-01-01 00:00:00",
+        "content_hidden_by_user_id": 1,
+        "created_at": "2019-12-28 00:00:00"
+      },
+      {
+        "id": 2026122803,
+        "login": "curator-user",
+        "name": "Curator User",
+        "created_at": "2026-12-28 00:00:00"
+      },
+      {
+        "id": 2026122804,
+        "login": "ordinary-user",
+        "name": "Ordinary User",
+        "created_at": "2026-12-28 00:00:00"
       }
     ],
     "user_blocks": [

@@ -7,6 +7,7 @@ const sinon = require( "sinon" );
 const jwt = require( "jsonwebtoken" );
 const crypto = require( "crypto" );
 const config = require( "../../../config" );
+const testHelper = require( "../../../lib/test_helper" );
 const ESModel = require( "../../../lib/models/es_model" );
 const esClient = require( "../../../lib/es_client" );
 const ObservationsController = require( "../../../lib/controllers/v1/observations_controller" );
@@ -1322,6 +1323,95 @@ describe( "Observations", ( ) => {
           } );
         } )
         .expect( "Content-Type", /json/ )
+        .expect( 200, done );
+    } );
+  } );
+
+  describe( "content-hidden accounts", ( ) => {
+    const obsByHiddenUser = _.find(
+      fixtures.elasticsearch.observations.observation, o => o.id === 2026122801
+    );
+    const obsByOrdinaryUser = _.find(
+      fixtures.elasticsearch.observations.observation, o => o.id === 2026122802
+    );
+    const itemByHiddenUserID = 2026122801;
+    const itemByOtherUserID = 2026122802;
+    const ordinaryToken = jwt.sign(
+      { user_id: 2026122804 }, config.jwtSecret || "secret", { algorithm: "HS512" }
+    );
+    const curatorToken = jwt.sign(
+      { user_id: 2026122803 }, config.jwtSecret || "secret", { algorithm: "HS512" }
+    );
+
+    before( ( ) => testHelper.setContentHidden( obsByHiddenUser.user.id, true ) );
+    after( ( ) => testHelper.setContentHidden( obsByHiddenUser.user.id, false ) );
+
+    it( "leaves the account's observations out of search for ordinary viewers", function ( done ) {
+      request( this.app ).get( "/v2/observations?per_page=200&fields=id" )
+        .set( "Authorization", ordinaryToken )
+        .expect( res => {
+          const ids = _.map( res.body.results, "id" );
+          expect( ids ).to.include( obsByOrdinaryUser.id );
+          expect( ids ).not.to.include( obsByHiddenUser.id );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "keeps the account's observations in search for curators", function ( done ) {
+      request( this.app ).get( "/v2/observations?per_page=200&fields=id" )
+        .set( "Authorization", curatorToken )
+        .expect( res => {
+          expect( _.map( res.body.results, "id" ) ).to.include( obsByHiddenUser.id );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "returns 404 for the account's observation to ordinary viewers", function ( done ) {
+      request( this.app ).get( `/v2/observations/${obsByHiddenUser.uuid}?fields=all` )
+        .set( "Authorization", ordinaryToken )
+        .expect( 404, done );
+    } );
+
+    it( "returns the account's observation to curators", function ( done ) {
+      request( this.app ).get( `/v2/observations/${obsByHiddenUser.uuid}?fields=all` )
+        .set( "Authorization", curatorToken )
+        .expect( res => {
+          expect( res.body.results[0].uuid ).to.eq( obsByHiddenUser.uuid );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "removes the account's comments and identifications for ordinary viewers", function ( done ) {
+      request( this.app ).get( `/v2/observations/${obsByOrdinaryUser.uuid}?fields=all` )
+        .set( "Authorization", ordinaryToken )
+        .expect( res => {
+          const observation = res.body.results[0];
+          expect( _.map( observation.comments, "id" ) ).to.eql( [itemByOtherUserID] );
+          expect( _.map( observation.identifications, "id" ) ).to.eql( [itemByOtherUserID] );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "marks the account's comments and identifications as hidden for curators", function ( done ) {
+      request( this.app ).get( `/v2/observations/${obsByOrdinaryUser.uuid}?fields=all` )
+        .set( "Authorization", curatorToken )
+        .expect( res => {
+          const observation = res.body.results[0];
+          _.each( [observation.comments, observation.identifications], items => {
+            expect( _.find( items, { id: itemByHiddenUserID } ).hidden ).to.be.true;
+            expect( _.find( items, { id: itemByOtherUserID } ).hidden ).to.be.false;
+          } );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "leaves updates about the account's content out", function ( done ) {
+      request( this.app ).get( "/v2/observations/updates?fields=all" )
+        .set( "Authorization", ordinaryToken )
+        .expect( res => {
+          expect( _.map( res.body.results, r => [r.notifier_type, r.notifier_id] ) )
+            .to.eql( [["Comment", itemByOtherUserID]] );
+        } )
         .expect( 200, done );
     } );
   } );

@@ -6121,7 +6121,9 @@ CREATE TABLE public.users (
     fundraiseup_plan_frequency character varying,
     fundraiseup_plan_status character varying,
     fundraiseup_plan_started_at date,
-    suspended_until timestamp without time zone
+    suspended_until timestamp without time zone,
+    content_hidden_at timestamp without time zone,
+    content_hidden_by_user_id integer
 );
 
 
@@ -11355,6 +11357,13 @@ CREATE INDEX index_users_on_canonical_email ON public.users USING btree (canonic
 --
 
 CREATE INDEX index_users_on_confirmation_token ON public.users USING btree (confirmation_token);
+
+
+--
+-- Name: index_users_on_content_hidden_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_users_on_content_hidden_at ON public.users USING btree (content_hidden_at) WHERE (content_hidden_at IS NOT NULL);
 
 
 --

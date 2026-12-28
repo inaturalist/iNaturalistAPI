@@ -2,6 +2,8 @@ const { expect } = require( "chai" );
 const Taxon = require( "../lib/models/taxon" );
 const MapServer = require( "../lib/inaturalist_map_server" );
 const MapStyles = require( "../lib/inaturalist_map_styles" );
+const UserSession = require( "../lib/user_session" );
+const testHelper = require( "../lib/test_helper" );
 
 let stubReq;
 let stubRes;
@@ -70,6 +72,28 @@ describe( "InaturalistMapServer", ( ) => {
       stubReq.params.style = "summary";
       await MapServer.prepareQuery( stubReq );
       expect( stubReq.query.mappable ).to.eql( "true" );
+    } );
+
+    describe( "with a content-hidden account", ( ) => {
+      const hiddenUserID = 2026122801;
+      const hiddenUserFilter = { terms: { "user.id": [hiddenUserID] } };
+
+      before( ( ) => testHelper.setContentHidden( hiddenUserID, true ) );
+      after( ( ) => testHelper.setContentHidden( hiddenUserID, false ) );
+
+      it( "leaves the account out of tiles for ordinary viewers", async ( ) => {
+        stubReq.params.style = "summary";
+        await MapServer.prepareQuery( stubReq );
+        expect( stubReq.elastic_query.query.bool.must_not ).to.deep.include( hiddenUserFilter );
+      } );
+
+      it( "keeps the account in tiles for curators", async ( ) => {
+        stubReq.params.style = "summary";
+        stubReq.userSession = new UserSession( { user_id: 2026122803, isCurator: true } );
+        await MapServer.prepareQuery( stubReq );
+        expect( stubReq.elastic_query.query.bool.must_not || [] )
+          .not.to.deep.include( hiddenUserFilter );
+      } );
     } );
 
     it( "allows captive=true", async ( ) => {

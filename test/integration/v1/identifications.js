@@ -5,6 +5,7 @@ const _ = require( "lodash" );
 const jwt = require( "jsonwebtoken" );
 const nock = require( "nock" );
 const config = require( "../../../config" );
+const testHelper = require( "../../../lib/test_helper" );
 
 const fixtures = JSON.parse( fs.readFileSync( "schema/fixtures.js" ) );
 
@@ -207,6 +208,68 @@ describe( "Identifications", ( ) => {
           expect( firstResult.count ).to.eq( 1 );
           expect( firstResult.taxon ).to.not.be.undefined;
         } ).expect( "Content-Type", /json/ )
+        .expect( 200, done );
+    } );
+  } );
+
+  describe( "content-hidden accounts", ( ) => {
+    const hiddenUserID = 2026122801;
+    const obsByHiddenUserID = 2026122801;
+    const obsByOrdinaryUserID = 2026122802;
+    const identByHiddenUserID = 2026122801;
+    const identByOrdinaryUserID = 2026122802;
+    const identOnObsByHiddenUserID = 2026122803;
+    const ordinaryToken = jwt.sign(
+      { user_id: 2026122804 }, config.jwtSecret || "secret", { algorithm: "HS512" }
+    );
+    const curatorToken = jwt.sign(
+      { user_id: 2026122803 }, config.jwtSecret || "secret", { algorithm: "HS512" }
+    );
+
+    before( ( ) => testHelper.setContentHidden( hiddenUserID, true ) );
+    after( ( ) => testHelper.setContentHidden( hiddenUserID, false ) );
+
+    // identifications hidden by a moderator are left out of this search for
+    // every viewer, and the ones by a content-hidden account are treated the same
+    _.each( { ordinary: ordinaryToken, curator: curatorToken }, ( token, viewer ) => {
+      it( `leaves out identifications by the account for ${viewer} viewers`, function ( done ) {
+        request( this.app ).get( `/v1/identifications?observation_id=${obsByOrdinaryUserID}` )
+          .set( "Authorization", token )
+          .expect( res => {
+            const ids = _.map( res.body.results, "id" );
+            expect( ids ).to.include( identByOrdinaryUserID );
+            expect( ids ).not.to.include( identByHiddenUserID );
+          } )
+          .expect( 200, done );
+      } );
+    } );
+
+    it( "leaves out identifications of the account's observations for ordinary viewers", function ( done ) {
+      request( this.app ).get( `/v1/identifications?observation_id=${obsByHiddenUserID}` )
+        .set( "Authorization", ordinaryToken )
+        .expect( res => {
+          expect( res.body.results ).to.be.empty;
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "keeps identifications of the account's observations for curators", function ( done ) {
+      request( this.app ).get( `/v1/identifications?observation_id=${obsByHiddenUserID}` )
+        .set( "Authorization", curatorToken )
+        .expect( res => {
+          expect( _.map( res.body.results, "id" ) ).to.eql( [identOnObsByHiddenUserID] );
+        } )
+        .expect( 200, done );
+    } );
+
+    it( "removes the account's content from the observation of an identification", function ( done ) {
+      request( this.app ).get( `/v1/identifications?observation_id=${obsByOrdinaryUserID}` )
+        .set( "Authorization", ordinaryToken )
+        .expect( res => {
+          const { observation } = res.body.results[0];
+          expect( _.map( observation.identifications, "id" ) ).to.eql( [identByOrdinaryUserID] );
+          expect( _.map( observation.comments, "user.id" ) ).to.eql( [2026122803] );
+        } )
         .expect( 200, done );
     } );
   } );

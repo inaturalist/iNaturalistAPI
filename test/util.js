@@ -296,6 +296,19 @@ describe( "util", ( ) => {
       } ) ).to.eq( "ObservationsController.search" );
     } );
 
+    // curators and staff get content that is removed for everyone else, so
+    // their responses must never be cached under the key everyone else reads
+    it( "uses a separate key for viewers who see hidden content", ( ) => {
+      const keyFor = userSession => util.observationSearchRequestCacheKey(
+        { query: { }, userSession }, "ObservationsController.search", { enableInTestEnv: true }
+      );
+      expect( keyFor( { user_id: 1 } ) ).to.eq( "ObservationsController.search" );
+      expect( keyFor( { user_id: 1, isCurator: true } ) )
+        .to.eq( "ObservationsController.search-seesHiddenContent-true" );
+      expect( keyFor( { user_id: 1, isAdmin: true } ) )
+        .to.eq( "ObservationsController.search-seesHiddenContent-true" );
+    } );
+
     it( "returns a cache key for v2-like cacheable queries", ( ) => {
       const fields = {
         taxon: true,

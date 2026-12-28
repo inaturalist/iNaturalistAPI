@@ -5,6 +5,7 @@ const request = require( "supertest" );
 const nock = require( "nock" );
 const fs = require( "fs" );
 const config = require( "../../../config" );
+const testHelper = require( "../../../lib/test_helper" );
 
 const fixtures = JSON.parse( fs.readFileSync( "schema/fixtures.js" ) );
 
@@ -457,6 +458,50 @@ describe( "Users", ( ) => {
         } )
         .expect( res => {
           expect( res.body.available ).to.be.true;
+        } )
+        .expect( 200, done );
+    } );
+  } );
+
+  describe( "content-hidden accounts", ( ) => {
+    const hiddenUserID = 2026122801;
+    const ordinaryToken = jwt.sign(
+      { user_id: 2026122804 }, config.jwtSecret || "secret", { algorithm: "HS512" }
+    );
+    const curatorToken = jwt.sign(
+      { user_id: 2026122803 }, config.jwtSecret || "secret", { algorithm: "HS512" }
+    );
+
+    before( ( ) => testHelper.setContentHidden( hiddenUserID, true ) );
+    after( ( ) => testHelper.setContentHidden( hiddenUserID, false ) );
+
+    it( "returns 404 for the account's profile to signed-out viewers", function ( done ) {
+      request( this.app ).get( `/v1/users/${hiddenUserID}` )
+        .expect( 404, done );
+    } );
+
+    it( "returns 404 for the account's profile to ordinary viewers", function ( done ) {
+      request( this.app ).get( `/v1/users/${hiddenUserID}` )
+        .set( "Authorization", ordinaryToken )
+        .expect( 404, done );
+    } );
+
+    // the list of content-hidden accounts stops at a lookback, the profile check does not
+    it( "returns 404 to ordinary viewers for an account marked long ago", async function ( ) {
+      const hiddenLongAgoUserID = 2026122802;
+      await request( this.app ).get( `/v1/users/${hiddenLongAgoUserID}` )
+        .set( "Authorization", curatorToken )
+        .expect( 200 );
+      await request( this.app ).get( `/v1/users/${hiddenLongAgoUserID}` )
+        .set( "Authorization", ordinaryToken )
+        .expect( 404 );
+    } );
+
+    it( "returns the account's profile to curators", function ( done ) {
+      request( this.app ).get( `/v1/users/${hiddenUserID}` )
+        .set( "Authorization", curatorToken )
+        .expect( res => {
+          expect( res.body.results[0].id ).to.eq( hiddenUserID );
         } )
         .expect( 200, done );
     } );
